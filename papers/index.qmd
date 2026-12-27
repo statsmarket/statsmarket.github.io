@@ -1,0 +1,20 @@
+---
+title: "지표 논문"
+toc: false
+# 첫 논문을 올릴 때 아래 줄 앞의 "# "을 지운다. 논문이 하나도 없으면 목록이 오류를 낸다.
+# listing:
+#   contents: "2*/index.qmd"
+#   type: table
+#   sort: "date desc"
+#   fields: [number, title, date, version]
+#   field-display-names:
+#     number: "번호"
+#     title: "제목"
+#     date: "날짜"
+#     version: "판"
+#   sort-ui: false
+#   filter-ui: false
+body-classes: icon-paper
+---
+
+지표마다 정의, 계산 방법, 검증 결과, 한계를 논문 형식으로 정리합니다. 심사를 거치지 않은 원고이며, 고치면 판 번호를 올리고 바뀐 내용을 적습니다. 첫 논문을 준비하고 있습니다.

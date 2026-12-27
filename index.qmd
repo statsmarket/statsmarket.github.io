@@ -1,0 +1,39 @@
+---
+title: "{{< var site.name >}}"
+pagetitle: "홈"
+toc: false
+page-layout: full
+body-classes: icon-home
+---
+
+[KBO 데이터로 지표를 만들고, 계산 방법과 1982년부터의 선수 기록을 함께 공개합니다.]{.lead-line}
+
+{{< include _home_top.md >}}
+
+## 스토브리그 소식
+
+{{< include _home_news.md >}}
+
+[제목은 기사 내용을 이 블로그가 짧게 다시 쓴 것입니다. 누르면 언론사의 기사로 갑니다. 계약, 샐러리캡, 연봉은 [스토브리그·구단](records/teams.qmd)에 모았습니다.]{.note}
+
+## 주요 선수
+
+::: {data-featured="true"}
+선수 기록을 불러오는 중입니다.
+:::
+
+[큰 숫자는 2026년의 wRC+(투수는 ERA+)입니다. 리그 평균이 100이고 높을수록 좋습니다([뜻과 계산식](records/glossary.qmd)). 이름을 누르면 기록과 선수 유형이 나옵니다.]{.note}
+
+## 둘러보기
+
+::: {.n-links}
+[🧢 타자 기록](records/index.qmd)
+[🎯 투수 기록](records/pitchers.qmd)
+[🏟️ 스토브리그·구단](records/teams.qmd)
+[📄 지표 논문](papers/index.qmd)
+[✏️ 글](posts/index.qmd)
+:::
+
+[선수 기록마다 어떤 자료와 맞춰 봤는지 [기록 검증](records/verification.qmd)에 적어 둡니다.]{.note}
+
+<script src="assets/records.js"></script>

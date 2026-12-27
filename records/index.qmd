@@ -1,0 +1,20 @@
+---
+title: "타자 기록"
+toc: false
+page-layout: full
+body-classes: icon-bat
+---
+
+1982~2026년 정규시즌 기록입니다. 시즌을 고르거나 통산을 볼 수 있고, 선수 이름을 누르면 시즌별 기록이 나옵니다.
+
+::: {data-table="batting"}
+기록을 불러오는 중입니다.
+:::
+
+::: {.n-callout}
+[💡]{.n-icon}
+
+'세이버 지표'를 누르면 wRC+, wOBA 같은 지표가 나옵니다([뜻과 계산식](glossary.qmd)). '확인' 칸은 그 기록을 어떤 자료와 맞춰 봤는지 보여 줍니다([뜻](verification.qmd#확인-칸의-뜻)). 전체 자료는 [CSV로 내려받을 수 있습니다](../data/batting.csv).
+:::
+
+<script src="../assets/records.js"></script>

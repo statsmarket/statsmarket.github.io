@@ -1,0 +1,10 @@
+_drafts/
+NOTES.private.md
+.quarto/
+work/
+.DS_Store
+__pycache__/
+*.typ
+
+/.quarto/
+**/*.quarto_ipynb

@@ -1,0 +1,8 @@
+# 새 구글 계정과 GitHub 계정을 만든 뒤 이 파일의 값만 바꾸면 모든 페이지에 반영된다.
+# (블로그 이름과 주소는 _quarto.yml에도 한 번 더 있다.)
+site:
+  name: "스텟마켓"
+  author: "스텟마켓"
+  email: "kbostudio6@gmail.com"
+  github: "https://github.com/statsmarket"
+  youtube: "채널 준비 중"

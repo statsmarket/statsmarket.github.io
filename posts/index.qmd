@@ -1,0 +1,13 @@
+---
+title: "글"
+toc: false
+# 첫 글을 올릴 때 아래 다섯 줄 앞의 "# "을 지운다. 글이 하나도 없으면 목록이 오류를 낸다.
+# listing:
+#   contents: "2*/index.qmd"
+#   type: default
+#   sort: "date desc"
+#   categories: true
+body-classes: icon-post
+---
+
+선수 이야기와 영상에서 다룬 내용을 정리합니다. 첫 글을 준비하고 있습니다.

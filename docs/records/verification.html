@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ko" xml:lang="ko"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>기록 검증 – 스텟마켓</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-c51797d05337136a8e517f68d8b17cab.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "일치 없음",
+    "search-matching-documents-text": "일치된 문서",
+    "search-copy-link-title": "검색 링크 복사",
+    "search-hide-matches-text": "추가 검색 결과 숨기기",
+    "search-more-match-text": "추가 검색결과",
+    "search-more-matches-text": "추가 검색결과",
+    "search-clear-button-title": "제거",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "취소",
+    "search-submit-button-title": "검색",
+    "search-label": "검색"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+
+</head>
+
+<body class="nav-sidebar docked icon-check quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="도구 모음">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="사이드바 전환" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="사이트 이동 경로"><ol class="breadcrumb"><li class="breadcrumb-item">
+      스텟마켓
+      </li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="검색" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="웹사이트">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">스텟마켓</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="검색"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">🏠 홈</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">선수 기록</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../records/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">🧢 타자</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../records/pitchers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">🎯 투수</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../records/teams.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">🏟️ 스토브리그·구단</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../records/glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">📐 지표 설명</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">읽을거리</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../papers/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">📄 지표 논문</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../posts/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">✏️ 글</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../about.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">👋 소개</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">차례</h2>
+   
+  <ul>
+  <li><a href="#결과" id="toc-결과" class="nav-link active" data-scroll-target="#결과">결과</a>
+  <ul class="collapse">
+  <li><a href="#맞춰-본-항목" id="toc-맞춰-본-항목" class="nav-link" data-scroll-target="#맞춰-본-항목">맞춰 본 항목</a></li>
+  </ul></li>
+  <li><a href="#확인-칸의-뜻" id="toc-확인-칸의-뜻" class="nav-link" data-scroll-target="#확인-칸의-뜻">‘확인’ 칸의 뜻</a></li>
+  <li><a href="#쓴-자료" id="toc-쓴-자료" class="nav-link" data-scroll-target="#쓴-자료">쓴 자료</a>
+  <ul class="collapse">
+  <li><a href="#구단-마크와-사진" id="toc-구단-마크와-사진" class="nav-link" data-scroll-target="#구단-마크와-사진">구단 마크와 사진</a></li>
+  </ul></li>
+  <li><a href="#알아-둘-점" id="toc-알아-둘-점" class="nav-link" data-scroll-target="#알아-둘-점">알아 둘 점</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">기록 검증</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>1982년부터 2026년까지의 정규시즌 기록을 서로 다른 자료와 맞춰 봤습니다. 타석별 자료가 있는 2001년부터는 직접 더해서 확인했고, 그 전은 위키백과의 선수 기록표와 팀 기록으로 확인했습니다.</p>
+<section id="결과" class="level2">
+<h2 class="anchored" data-anchor-id="결과">결과</h2>
+<p>숫자는 ’모든 항목이 같은 선수-시즌 / 맞춰 본 선수-시즌’입니다.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 21%">
+<col style="width: 21%">
+<col style="width: 28%">
+<col style="width: 28%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>맞춰 본 자료</th>
+<th>기간</th>
+<th style="text-align: right;">타자</th>
+<th style="text-align: right;">투수</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>타석 결과를 다시 계산</td>
+<td>2001~2022년 가운데 모든 경기가 있는 15시즌</td>
+<td style="text-align: right;">3,486 / 3,607</td>
+<td style="text-align: right;">3,102 / 3,108</td>
+</tr>
+<tr class="even">
+<td>투구 자료를 다시 계산</td>
+<td>2023~2026년</td>
+<td style="text-align: right;">1,181 / 1,181</td>
+<td style="text-align: right;">1,139 / 1,153</td>
+</tr>
+<tr class="odd">
+<td>위키백과 선수 기록표</td>
+<td>1982~2000년</td>
+<td style="text-align: right;">1,184 / 1,482</td>
+<td style="text-align: right;">696 / 795</td>
+</tr>
+<tr class="even">
+<td>위키백과 선수 기록표</td>
+<td>2001~2022년</td>
+<td style="text-align: right;">4,084 / 4,285</td>
+<td style="text-align: right;">3,319 / 3,525</td>
+</tr>
+<tr class="odd">
+<td>위키백과 선수 기록표</td>
+<td>2023~2026년</td>
+<td style="text-align: right;">921 / 965</td>
+<td style="text-align: right;">796 / 850</td>
+</tr>
+</tbody>
+</table>
+<p>팀 기록은 Sports Reference의 자료(1982~2021년)와도 맞춰 봤습니다. 그 자료의 2000년까지 팀 기록에는 시즌 중에 팀을 옮긴 선수가 빠져 있어, 그 선수를 빼고 비교한 결과도 함께 적습니다.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 27%">
+<col style="width: 36%">
+<col style="width: 36%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>모든 항목이 같은 팀-시즌</th>
+<th style="text-align: right;">타자</th>
+<th style="text-align: right;">투수</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>시즌 자료의 팀 합(1982~2000년)</td>
+<td style="text-align: right;">95 / 139</td>
+<td style="text-align: right;">123 / 139</td>
+</tr>
+<tr class="even">
+<td>같은 기간, 옮긴 선수를 빼고 비교</td>
+<td style="text-align: right;">136 / 139</td>
+<td style="text-align: right;">138 / 139</td>
+</tr>
+<tr class="odd">
+<td>타석 자료를 팀별로 더한 값(2001년부터 모든 경기가 있는 해)</td>
+<td style="text-align: right;">92 / 122</td>
+<td style="text-align: right;">121 / 122</td>
+</tr>
+</tbody>
+</table>
+<section id="맞춰-본-항목" class="level3">
+<h3 class="anchored" data-anchor-id="맞춰-본-항목">맞춰 본 항목</h3>
+<ul>
+<li><strong>타자, 2001~2022년(17개):</strong> 타석, 타수, 득점, 안타, 2루타, 3루타, 홈런, 타점, 도루, 도루실패, 볼넷, 사구, 삼진, 병살타, 희생번트, 희생플라이, 경기</li>
+<li><strong>투수, 2001~2022년(13개):</strong> 경기, 승, 패, 세이브, 홀드, 상대 타자, 이닝, 안타, 홈런, 볼넷과 사구의 합, 삼진, 실점, 자책점</li>
+<li><strong>2023~2026년:</strong> 타자 12개(타석, 타수, 안타, 2루타, 3루타, 홈런, 루타, 볼넷, 사구, 삼진, 희생번트, 희생플라이), 투수 7개(상대 타자, 이닝, 안타, 홈런, 볼넷, 사구, 삼진)</li>
+<li><strong>위키백과:</strong> 표에 있는 항목 전부. 문서마다 항목 수가 다릅니다.</li>
+</ul>
+</section>
+</section>
+<section id="확인-칸의-뜻" class="level2">
+<h2 class="anchored" data-anchor-id="확인-칸의-뜻">‘확인’ 칸의 뜻</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 22%">
+<col style="width: 22%">
+<col style="width: 22%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>표시</th>
+<th>뜻</th>
+<th style="text-align: right;">1982~2000</th>
+<th style="text-align: right;">2001~2022</th>
+<th style="text-align: right;">2023~2026</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>타석·위키</td>
+<td>다시 계산한 값, 위키백과와 모두 같음</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">6,633</td>
+<td style="text-align: right;">1,698</td>
+</tr>
+<tr class="even">
+<td>타석</td>
+<td>다시 계산한 값과 같음. 위키백과에 표가 없거나 위키백과의 값만 다름</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2,464</td>
+<td style="text-align: right;">622</td>
+</tr>
+<tr class="odd">
+<td>위키</td>
+<td>위키백과와 같음</td>
+<td style="text-align: right;">1,880</td>
+<td style="text-align: right;">770</td>
+<td style="text-align: right;">19</td>
+</tr>
+<tr class="even">
+<td>합계</td>
+<td>선수 하나가 아니라 합친 값만 같음. 팀 전체(옮긴 선수는 뺌)의 합이 Sports Reference의 팀 기록과 같거나, 이름과 팀이 같은 두 선수의 합이 타석 자료와 같은 경우</td>
+<td style="text-align: right;">3,389</td>
+<td style="text-align: right;">45</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td>일부</td>
+<td>빠진 경기가 있어 일부만 맞춰 봄</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">52</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td>차이</td>
+<td>다른 자료와 다른 항목이 있음. 시즌 자료의 값을 싣고 차이를 적음</td>
+<td style="text-align: right;">397</td>
+<td style="text-align: right;">89</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr class="odd">
+<td>미대조</td>
+<td>맞춰 볼 다른 자료가 없음</td>
+<td style="text-align: right;">98</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">13</td>
+</tr>
+</tbody>
+</table>
+<p>미대조 기록은 대부분 1982~2000년의 출장이 적은 선수입니다. 같은 기간에 규정타석이나 규정이닝을 채운 1,193건 가운데 미대조는 8건입니다.</p>
+<p>타석 자료에 빠진 경기는 22시즌 13,184경기 가운데 22경기입니다(2003년 3, 2005년 1, 2008년 1, 2009년 5, 2015년 1, 2020년 4, 2021년 7). 2018년 8월 1일 SK와 넥센의 경기는 타석 결과가 적혀 있지 않습니다. 이런 해에도 기록은 시즌 자료의 값을 그대로 싣습니다.</p>
+</section>
+<section id="쓴-자료" class="level2">
+<h2 class="anchored" data-anchor-id="쓴-자료">쓴 자료</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>자료</th>
+<th>기간</th>
+<th>쓰임</th>
+<th>이용 조건</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="https://www.kaggle.com/datasets/netsong/kbo-player-stats-19822025">KBO Player Stats 1982–2026</a> (Kaggle)</td>
+<td>1982~2026</td>
+<td>기준이 되는 시즌 자료. 만든 사람이 KBO 공식 기록실에서 모은 것</td>
+<td>CC BY-NC-SA 4.0</td>
+</tr>
+<tr class="even">
+<td><a href="https://github.com/LOPES-HUFS/KBO_data">LOPES-HUFS/KBO_data</a> (GitHub)</td>
+<td>2001~2022</td>
+<td>경기마다 적힌 타석 결과를 더해 확인. 원자료는 싣지 않음</td>
+<td>표시 없음</td>
+</tr>
+<tr class="odd">
+<td><a href="https://huggingface.co/datasets/slothman3878/kbo_playbyplay">slothman3878/kbo_playbyplay</a> (Hugging Face)</td>
+<td>2023~2026</td>
+<td>투구 단위 자료를 더해 확인</td>
+<td>CC BY 4.0</td>
+</tr>
+<tr class="even">
+<td>한국어 위키백과의 선수 문서</td>
+<td>1982~2026</td>
+<td>연도별 기록표와 비교</td>
+<td>CC BY-SA 4.0</td>
+</tr>
+<tr class="odd">
+<td>Sports Reference 팀 기록(<a href="https://www.kaggle.com/datasets/mattop/baseball-kbo-batting-data-1982-2021">타자</a>, <a href="https://www.kaggle.com/datasets/mattop/korean-baseball-pitching-data-1982-2021">투수</a>)</td>
+<td>1982~2021</td>
+<td>팀 합계와 비교</td>
+<td>CC0</td>
+</tr>
+</tbody>
+</table>
+<p>스토브리그와 구단 살림의 숫자는 언론 보도에서 옮겼고, <a href="../records/teams.html">그 페이지</a>의 표 아래에 기사 주소를 적었습니다.</p>
+<p>KBO 공식 홈페이지는 사전 승인 없는 자동 수집을 금지하고, 스탯티즈와 네이버 스포츠도 자동 수집을 막고 있습니다. 이 블로그는 이런 곳에 직접 접속해 자료를 모으지 않았습니다.</p>
+<section id="구단-마크와-사진" class="level3">
+<h3 class="anchored" data-anchor-id="구단-마크와-사진">구단 마크와 사진</h3>
+<ul>
+<li><strong>구단 마크</strong>는 위키미디어 공용에 올라온, 저작권이 없는 것으로 분류된 그림입니다. KIA와 NC만 두 구단의 공식 홈페이지에 있는 현재 마크를 썼습니다. 어느 구단인지 알려 주려고만 썼으며 마크에 관한 권리는 각 구단에 있습니다. 옛 구단 가운데 이런 그림이 없는 곳은 이름만 적었습니다.</li>
+<li><strong>선수 사진</strong>은 자유 이용 허락(CC BY)으로 공개된 것만 잘라서 쓰고 사진마다 출처를 적었습니다. 언론사의 보도 사진과 구단 홈페이지의 사진은 저작권 때문에 싣지 않습니다. 원태인과 구자욱의 사진은 삼성 라이온즈가 재사용을 허락한 공식 유튜브 영상의 한 장면입니다. 사진은 그해의 모습이라 지금의 소속 팀과 다를 수 있습니다.</li>
+</ul>
+</section>
+</section>
+<section id="알아-둘-점" class="level2">
+<h2 class="anchored" data-anchor-id="알아-둘-점">알아 둘 점</h2>
+<ul>
+<li><strong>서로 완전히 독립된 자료는 아닙니다.</strong> 대부분 KBO 공식 기록에서 나왔습니다. 그래서 이 대조는 옮겨 적거나 계산하다 생긴 오류를 찾아 주지만, 공식 기록 자체의 오류는 찾지 못합니다.</li>
+<li><strong>2023~2026년의 득점, 타점, 도루, 승, 패, 세이브, 홀드, 자책점은 직접 계산하지 않았습니다.</strong> 투구 자료만으로 정확히 알 수 없어 위키백과와만 맞춰 봤습니다.</li>
+<li><strong>1982~1985년의 출루율은 당시 값보다 조금 낮을 수 있습니다.</strong> 그때의 값은 희생플라이를 분모에 넣지 않고 계산한 것으로 보입니다. 이 블로그는 해마다 비교할 수 있도록 모든 해를 지금의 식(안타+볼넷+사구를 타수+볼넷+사구+희생플라이로 나눔)으로 계산합니다.</li>
+<li><strong>나중에 정정된 기록이 있습니다.</strong> 장효조의 1985년 타율은 오랫동안 .373(129안타)이었지만 여기에는 .370(346타수 128안타)으로 나옵니다. KBO가 2023년에 1985년 경기 기록을 바로잡아 통산 안타가 1,009개에서 1,008개로 줄었다고 <a href="https://www.mt.co.kr/sports/2026/09/07/202609070612771568O">보도됐습니다</a>. 정정 전의 팀 기록과 비교해도 그해 삼성의 안타가 정확히 하나 적습니다.</li>
+<li><strong>투수의 이닝은 14명이 다시 계산한 값과 다릅니다(2023~2026년).</strong> 아웃 하나나 둘 차이이며 시즌 자료의 값을 실었습니다.</li>
+</ul>
+<p>틀린 기록을 발견하면 <a href="../about.html">소개</a>에 있는 메일로 알려 주세요.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "복사완료!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "복사완료!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/statsmarket\.github\.io");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"스크롤 가능한 코드","output":"스크롤 가능한 출력"};
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>KBO와 관계없는 비공식 개인 연구입니다.</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p><a href="../records/verification.html#쓴-자료">쓴 자료와 이용 조건</a></p>
+</div>
+  </div>
+</footer>
+<script src="../assets/glass.js"></script><script src="../assets/stats.js"></script>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

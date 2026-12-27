@@ -1,0 +1,13 @@
+---
+title: "선수 기록"
+toc: false
+search: false
+page-layout: full
+body-classes: player-page
+---
+
+::: {data-player="true"}
+선수 기록을 불러오는 중입니다.
+:::
+
+<script src="../assets/records.js"></script>
