@@ -65,6 +65,4 @@ quarto preview
 `assets/stats.js`의 `CODE`에 GoatCounter 계정 이름을 적으면 켜지고 비우면 꺼진다. 통계는 `https://<계정 이름>.goatcounter.com`에서 로그인해서 본다. 끄거나 다른 서비스로 바꾸면 `about.qmd`의 "방문 통계"도 고친다.
 
 ## 이용 조건
-블로그에 싣는 문구는 `copyright.qmd`, 저장소에 보이는 문구는 `LICENSE.md`에 있다. 하나를 고치면 다른 하나도 고친다. 스텟마켓이 새로 개발한 지표는 비영리 목적으로만 쓸 수 있다.
-
 `data/`의 선수 기록은 CC BY-NC-SA 4.0 자료(Kaggle netsong/kbo-player-stats-19822025)를 바탕으로 하므로 같은 조건을 따른다. 출처를 밝히고 비영리로만 쓸 수 있다.
