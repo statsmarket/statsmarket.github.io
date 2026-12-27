@@ -57,7 +57,7 @@ main a:hover { text-decoration-color: currentColor; }
 
 /* 제목 위의 페이지 아이콘. 페이지 머리말의 body-classes로 고른다. 첫 화면은 아이콘 대신 야구공(assets/glass.js)이 있다. */
 #title-block-header { margin-top: 1.6rem; }
-@each $name, $emoji in ("bat": "🧢", "pit": "🎯", "check": "✅", "calc": "📐", "club": "🏟️", "paper": "📄", "post": "✏️", "about": "👋") {
+@each $name, $emoji in ("bat": "🧢", "pit": "🎯", "check": "✅", "calc": "📐", "club": "🏟️", "paper": "📄", "post": "✏️", "about": "👋", "copyright": "©️") {
   body.icon-#{$name} #title-block-header h1.title::before { content: $emoji; }
 }
 body[class*="icon-"]:not(.icon-home) #title-block-header h1.title::before, .p-icon { @include glass(.5, 2); display: grid; place-items: center; width: 4.9rem; height: 4.9rem; border-radius: 1.4rem; font-size: 2.7rem; line-height: 1; margin: .6rem 0 1rem; }

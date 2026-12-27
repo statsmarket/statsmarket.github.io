@@ -36,6 +36,10 @@ body-classes: icon-paper
 
 # 한계
 
+# 이용 조건 {.unnumbered}
+
+© 스텟마켓. 이 지표는 비영리 목적으로만 쓸 수 있습니다([저작권과 이용 조건](https://statsmarket.github.io/copyright.html)).
+
 # 참고문헌 {.unnumbered}
 
 # 판 기록 {.unnumbered}

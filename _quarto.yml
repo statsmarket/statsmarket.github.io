@@ -58,8 +58,8 @@ website:
           - text: "👋 소개"
             href: about.qmd
   page-footer:
-    left: "KBO와 관계없는 비공식 개인 연구입니다."
-    right: "[쓴 자료와 이용 조건](/records/verification.qmd#쓴-자료)"
+    left: "© 2026 스텟마켓. KBO와 관계없는 비공식 개인 연구입니다."
+    right: "[저작권과 이용 조건](/copyright.qmd) · [쓴 자료](/records/verification.qmd#쓴-자료)"
 
 lang: ko
 format:
